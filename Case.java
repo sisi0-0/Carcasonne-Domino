@@ -1,23 +1,24 @@
 public abstract class Case {
    boolean occupee;
-   Piece piece;
+   Tuile t;
 
   public Case(){
     this.occupee = false;
-    this.piece = null;
+   
+    this.t=null;
   }
 
   public boolean estOccupee() {
     return occupee;
   }
 
-  public void PoserPiece(Piece p){
+  public void PoserTuile(Tuile t){
     occupee = true;
-    this.piece = p;
+    this.t = t;
   }
 
-  public Piece getPiece() {
-    return piece;
+  public Tuile getTuile() {
+    return t;
   }
 
   public abstract int getValeur();
