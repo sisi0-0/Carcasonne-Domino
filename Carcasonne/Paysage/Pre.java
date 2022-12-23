@@ -1,4 +1,4 @@
-package Carcasonne;
+package Carcasonne.Paysage;
 
 public class Pre extends Paysage {
 

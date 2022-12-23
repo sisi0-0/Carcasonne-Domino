@@ -1,3 +1,4 @@
+package abandon;
 import java.util.Random;
 
 public class Piece{
