@@ -1,16 +1,17 @@
 public class Plateau {
-	int hauteur;
-	int largeur;
+	int height;
+	int width;
 	Joueur []joueurs=new Joueur[4];
 	Case[][]cases;
-	Sac sac=new Sac(10);
+	Sac sac;
 	public Plateau(int h,int l) {
-		this.hauteur=h;
-		this.largeur=l;
-		this.cases=new Case[hauteur][largeur];
+		sac=new Sac(10);
+		this.height=h;
+		this.width=l;
+		this.cases=new Case[height][width];
 		//initialisation des cases
-		for(int i=0;i<hauteur;i++) {
-			for(int j=0;j<largeur;j++) {
+		for(int i=0;i<height;i++) {
+			for(int j=0;j<width;j++) {
 				cases[i][j]=new Case();
 			}
 		}
@@ -21,7 +22,7 @@ public class Plateau {
 	}
 	public void affichePlateau() {
 		
-		for(int i=1;i<=largeur;i++) {
+		for(int i=1;i<=width;i++) {
 			for(int j=0;j<12;j++) {
 				if(j==6) {
 					System.out.print(i);
@@ -33,14 +34,14 @@ public class Plateau {
 		System.out.println();
 		this.printSeparatorLine();
 		
-		for(int i=0;i<hauteur;i++) {
+		for(int i=0;i<height;i++) {
 			for(int x=0;x<5;x++) {
 				if(x==2) {
 					System.out.print((char)('A'+i)+"|");
 				}else {
 					System.out.print(" "+"|");
 				}
-				for(int j=0;j<largeur;j++) {
+				for(int j=0;j<width;j++) {
 					if(cases[i][j].estOccupee()) {
 						System.out.print(cases[i][j].xlineCaseToString(x));
 					}else {
@@ -60,11 +61,90 @@ public class Plateau {
 		
 	}
 	public void printSeparatorLine() {
-		int bound=12*largeur+2;
+		int bound=12*width+2;
 		for(int i=0;i<bound;i++) {
 			System.out.print("-");
 		}
 		System.out.println();	
+	}
+	public int getHeight() {
+		return this.height;
+	}
+	public int getWidth() {
+		return this.width;
+	}
+	public void poserTuile(int i,int j,Tuile t) {
+		if(cases[i][j].occupee) {
+			System.out.println("Case déjà occupé");
+		}else {
+			cases[i][j].PoserTuile(t);
+		}
+	}
+	// la methode estPosable verifie si la tuile a une correspondance bord à bord avec celles qui y sont déjà.
+	 public boolean estPosable(int i,int j,Tuile t) {
+		 if(existLeftTuile(i,j)||existRightTuile(i,j) || existTopTuile(i,j) || existDownTuile(i,j)) {
+			 if(existLeftTuile(i,j)) {
+				 if(!t.sameBordWithLeft(cases[i][j-1].getTuile())) {
+					 return false;
+				 }
+			 }
+			 if(existRightTuile(i,j)) {
+				 if(!t.sameBordWithTitleRight(cases[i][j+1].getTuile())) {
+					 return false;
+				 }
+			 }
+			 if(existTopTuile(i,j)) {
+				 if(!t.sameBordWithTitleTop(cases[i-1][j].getTuile())) {
+					 return false;
+				 }
+			 }
+			 if(existDownTuile(i,j)) {
+				 if(!t.sameBordWithTitleDown(cases[i+1][j].getTuile())) {
+					 return false;
+				 }
+			 }
+			 return true;
+		 }else {
+			 return false;
+		 }
+		
+		
+	}
+	
+	private boolean existLeftTuile(int i,int j) {
+		if(j>0) {
+			if(cases[i][j-1].estOccupee()) {
+				return true;
+			}
+		}
+		return false;
+	}
+	private boolean existRightTuile(int i,int j) {
+		if(j<this.width-1) {
+			if(cases[i][j+1].estOccupee()) {
+				return true;
+			}
+		}
+		return false;	
+	}
+	private boolean existTopTuile(int i,int j) {
+		if(i>0) {
+			if(cases[i-1][j].estOccupee()) {
+				return true;
+			}
+		}
+		return false;
+	}
+	private boolean existDownTuile(int i,int j) {
+		if(i<this.height-1) {
+			if(cases[i+1][j].estOccupee()) {
+				return true;
+			}
+		}
+		return false;
+	}
+	public Tuile piocher() {
+		return sac.pioche();
 	}
 
 	

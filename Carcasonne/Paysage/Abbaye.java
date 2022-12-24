@@ -6,5 +6,6 @@ public class Abbaye extends Paysage {
 	public String toString() {
 		return "Abbaye";
 	}
+	
 
 }

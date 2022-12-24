@@ -6,6 +6,7 @@ public class Carrefour extends Paysage {
 	public String toString() {
 		return "Carrefour";
 	}
+
 	
 
 }

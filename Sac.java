@@ -14,8 +14,8 @@ public class Sac {
 	}
 	public void DominoTuile(int x) {
 		Random r=new Random();
+		Integer [][]tab=new Integer[5][5];
 		for(int i=0;i<x;i++) {
-			Integer [][]tab=new Integer[5][5];
 			for(int j=1;j<=3;j++){
 				tab[0][j]=r.nextInt(4);
 				tab[j][0]=r.nextInt(4);
@@ -682,8 +682,11 @@ public class Sac {
 
 	}
 	public Tuile pioche() {
-		Tuile tmp=this.sac.get(0);
-		sac.remove(0);
+		Tuile tmp=null;
+		if(this.sac.size()>0) {
+			tmp=this.sac.get(0);
+			sac.remove(0);
+		}
 		return tmp; 
 	}
 	public void melangeCarte() {

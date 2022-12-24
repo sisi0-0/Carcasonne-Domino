@@ -1,7 +1,7 @@
 
 import Carcasonne.Paysage.*;
 
-public class Tuile<T>  {
+public class Tuile<T> {
 	T[][] tab = (T[][])new Object[5][5];
 	public Tuile(T[][] t) {
 		for(int i=0;i<5;i++) {
@@ -108,9 +108,8 @@ public class Tuile<T>  {
 		
 	}
 
-
-
-	public String toSring() {
+	@Override
+	public String toString() {
 		String st=this.firstline()+"\n";
 		st+=this.secondline()+"\n";
 		st+=this.thirdline()+"\n";
@@ -132,6 +131,7 @@ public class Tuile<T>  {
 		}
 		return st;*/
 	}
+	
 	public void tournerGauche() {
 		@SuppressWarnings("unchecked")
 		T[]tmp=(T[])new Object[5];
@@ -175,6 +175,74 @@ public class Tuile<T>  {
 			this.tournerGauche();
 		}
 	}
+	public T[][] getTab(){
+		return this.tab;
+	}
+	@SuppressWarnings("unchecked")
+	//tuile courant se compare avec la tuile gauche
+	public boolean sameBordWithLeft(Tuile tuile) {
+		T[][]tmp=(T[][]) tuile.getTab();
+		if(!(tmp[1][4].equals(tab[1][0]))) {
+			return false;
+		}
+		if(!(tmp[2][4].equals(tab[2][0]))) {
+			return false;
+		}
+		if(!(tmp[3][4].equals(tab[3][0]))) {
+			return false;
+		}
+		return true;
+		
+	}
+	//tuile courant se compare avec la tuile droite
+	public boolean sameBordWithTitleRight(Tuile tuile) {
+		T[][] tmp=(T[][])tuile.getTab();
+		if(!(tmp[1][0].equals(tab[1][4]))) {
+			return false;
+		}
+		if(!(tmp[2][0].equals(tab[2][4]))) {
+			return false;
+		}
+		if(!(tmp[3][0].equals(tab[3][4]))) {
+			return false;
+		}
+		return true;
+		
+	}
+	@SuppressWarnings("unchecked")
+	//tuile courant se compare avec la tuile au dessus
+	public boolean sameBordWithTitleTop(Tuile tuile) {
+		T[][]tmp=(T[][]) tuile.getTab();
+		if(!(tmp[4][1].equals(tab[0][1]))) {
+			return false;
+		}
+		if(!(tmp[4][2].equals(tab[0][2]))) {
+			return false;
+		}
+		if(!(tmp[4][3].equals(tab[0][3]))) {
+			return false;
+		}
+		return true;
+		
+	}
+	@SuppressWarnings("unchecked")
+	//tuile courant se compare avec la tuile  en dessous
+	public boolean sameBordWithTitleDown(Tuile tuile) {
+		T[][]tmp=(T[][]) tuile.getTab();
+		if(!(tmp[0][1]==tab[4][1])) {
+			return false;
+		}
+		if(!(tmp[0][2]==tab[4][2])) {
+			return false;
+		}
+		if(!(tmp[0][3]==tab[4][3])) {
+			return false;
+		}
+		return true;
+		
+	}
+
+
 	
 
 }
