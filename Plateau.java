@@ -1,9 +1,13 @@
+import java.util.ArrayList;
+
 public class Plateau {
 	int height;
 	int width;
 	Joueur []joueurs=new Joueur[4];
 	Case[][]cases;
 	Sac sac;
+	   ArrayList<Tuile> tab =new ArrayList<>();
+	   
 	public Plateau(int h,int l) {
 		sac=new Sac(10);
 		this.height=h;
@@ -147,5 +151,16 @@ public class Plateau {
 		return sac.pioche();
 	}
 
+       public void abandonJeu() {
+    	 System.exit(0);
+    }
+    
+    public void abandonTuile(Tuile t) {
+    	
+    	tab.add(t);
+    	sac.tab.remove(t);
+    }
+    
+    
 	
 }
