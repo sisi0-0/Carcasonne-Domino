@@ -701,6 +701,11 @@ public class Sac {
 		}
 		
 	}
+	
+	public void afficher() {
+		System.out.println(sac.get(0));
+	}
+	
 	public void decalerUnCase(int i) {
 		int j=(i+1)%sac.size();
 		Tuile tmp=sac.get(j);
