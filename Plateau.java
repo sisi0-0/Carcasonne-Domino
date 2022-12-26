@@ -161,6 +161,23 @@ public class Plateau {
     	sac.tab.remove(t);
     }
     
-    
+      
+    public int score(Tuile t,int i,int j) {
+    	int x=0;
+		if(existLeftTuile(i,j)) {
+			x=x+(int) t.tab[1][0]+(int) t.tab[2][0]+(int) t.tab[3][0];
+		}
+		if(existDownTuile(i,j)) {
+			x=x+(int) t.tab[4][1]+(int) t.tab[4][2]+(int) t.tab[4][3];
+		}
+		if(existTopTuile(i,j)) {
+			x=x+(int) t.tab[0][1]+(int) t.tab[0][2]+(int) t.tab[0][3];
+		}
+		if(existRightTuile(i,j)) {
+			x=x+(int) t.tab[1][4]+(int) t.tab[2][4]+(int) t.tab[3][4];
+		}
+		
+		return x;
+	}
 	
 }
