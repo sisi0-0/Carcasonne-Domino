@@ -27,4 +27,13 @@ public class Joueur {
     public int getId() {
         return id;
     }
+    public int getScore() {
+    	return this.score;
+    }
+    public void setScore(int n) {
+    	this.score=n;
+    }
+    public void incrementeScore(int n) {
+    	this.score+=n;
+    }
 }

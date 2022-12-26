@@ -1,15 +1,17 @@
 import java.util.ArrayList;
 
 public class Plateau {
-	int height;
-	int width;
-	Joueur []joueurs=new Joueur[4];
-	Case[][]cases;
-	Sac sac;
-	   ArrayList<Tuile> tab =new ArrayList<>();
+	private int height;
+	private int width;
+	private Joueur []joueurs=new Joueur[4];
+	private Case[][]cases;
+	private Sac sac;
+	private int nbrejoueur;
+	private ArrayList<Tuile> tab =new ArrayList<>();
 	   
-	public Plateau(int h,int l) {
-		sac=new Sac(10);
+	public Plateau(int h,int l,int nbrej,int nbrTuile) {
+		this.nbrejoueur=nbrej;
+		sac=new Sac(nbrTuile);
 		this.height=h;
 		this.width=l;
 		this.cases=new Case[height][width];
@@ -38,6 +40,20 @@ public class Plateau {
 		System.out.println();
 		this.printSeparatorLine();
 		
+		//affiche Score et infoJoueur
+		int indice=0;
+		String infoJoueur0=infoJoueur(0);
+		String infoJoueur1=infoJoueur(1);
+		String infoJoueur2=infoJoueur(2);
+		String infoJoueur3=infoJoueur(3);
+		String infoTuile="nombre de tuiles restante:"+this.sac.getSize();
+		int maxlength=this.maxlengthString(infoJoueur0,infoJoueur1,infoJoueur2,infoJoueur3,infoTuile);
+		System.out.print("   ");
+		for(int i=0;i<maxlength+2;i++) {
+			System.out.print("-");
+		}	
+	    System.out.println();
+		
 		for(int i=0;i<height;i++) {
 			for(int x=0;x<5;x++) {
 				if(x==2) {
@@ -53,9 +69,42 @@ public class Plateau {
 					}
 					System.out.print("|");	
 				}
+				//infoScore
+				
+				switch(indice) {
+				case 0:System.out.print("  | "+infoJoueur0);
+				ajouteSpace(maxlength-infoJoueur0.length()+1);
+				System.out.print("|");
+				indice++;break;
+				case 1:System.out.print("  | "+infoJoueur1);
+				ajouteSpace(maxlength-infoJoueur1.length()+1);
+				System.out.print("|");
+				indice++;break;
+				case 2:System.out.print("  | "+infoJoueur2);
+				ajouteSpace(maxlength-infoJoueur2.length()+1);
+				System.out.print("|");
+				indice++;break;
+				case 3:System.out.print("  | "+infoJoueur3);
+				ajouteSpace(maxlength-infoJoueur3.length()+1);
+				System.out.print("|");
+				indice++;break;
+				case 4:System.out.print("  | "+infoTuile);
+				ajouteSpace(maxlength-infoTuile.length()+1);
+				System.out.print("|");
+				indice++;break;
+				}
+				//
 				System.out.println();
 			}
 			printSeparatorLine();
+			if(i==0) {
+				System.out.print("   ");
+				for(int i1=0;i1<maxlength+2;i1++) {
+			        System.out.print("-");
+			    }
+			}
+			System.out.println();
+			
 		}
 	}
 	public void printLineCaseVide() {
@@ -68,8 +117,7 @@ public class Plateau {
 		int bound=12*width+2;
 		for(int i=0;i<bound;i++) {
 			System.out.print("-");
-		}
-		System.out.println();	
+		}	
 	}
 	public int getHeight() {
 		return this.height;
@@ -113,7 +161,6 @@ public class Plateau {
 		 }else {
 			 return false;
 		 }
-		
 		
 	}
 	
@@ -239,5 +286,62 @@ public class Plateau {
 		}
 		return x;
 	}
+    public void setJoueur(Joueur j) {
+    	for(int i=0;i<4;i++) {
+    		if(joueurs[i]==null) {
+    			this.joueurs[i]=j;
+    			break;
+    		}
+    	}
+    }
+    public Sac getSac() {
+    	return this.sac;
+    }
+    public Joueur []getJoueurs(){
+    	return this.joueurs;
+    }
+    private String infoJoueur(int id) {
+    	String st="";
+    	if(this.joueurs[id]!=null) {
+    		st+="Joueur "+joueurs[id].getId()+" : "+joueurs[id].getNom();
+    		st+="  Score : "+this.joueurs[id].getScore();
+    	}
+    	return st;
+    }
+    private int maxlengthString(String ...strings) {
+    	int max=0;
+    	for(String st:strings) {
+    		max=Math.max(max, st.length());
+    	}
+    	return max;
+    }
+    public void ajouteSpace(int n) {
+    	for(int i=0;i<n;i++) {
+    		System.out.print(" ");
+    	}
+    	
+    }
+    //Methode qui retourne la gagnante si y a egalité retourne null
+    public Joueur joueurGagnante() {
+    	Joueur g=joueurs[0];
+    	//tester egalité
+    	for(int i=0;i<this.nbrejoueur-1;i++) {
+    		for(int j=i+1;j<this.nbrejoueur;j++) {
+    			if(joueurs[i].getScore()==joueurs[j].getScore()) {
+    				return null;
+    			}
+    		}
+    	}
+    	//pour tester la gagnante
+    	for(int i=1;i<this.nbrejoueur;i++) {
+    		if(g.getScore()<this.joueurs[i].getScore()) {
+    			g=joueurs[i];
+    		}
+    	}
+    	return g;
+    	
+    }
+   
+    
 	
 }
