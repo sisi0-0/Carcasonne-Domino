@@ -29,9 +29,9 @@ public class Test {
 		int column;
 		String rp="";
 		String rp2="";
+		int x=0;
 		Scanner sc=new Scanner(System.in);
 		while(p.sac.getSize()!=0) {
-		int x=0;
 			p.affichePlateau();
 			System.out.println(p.sac.getSize());
 			tmp=p.piocher();
@@ -65,8 +65,7 @@ public class Test {
 								p.poserTuile(line, column, tmp);
 								action=true;
 								rp="";
-								x=x+p.score(tmp,line,column);
-								
+								x=x+p.score(tmp,line,column);	
 							}else {
 								System.out.println("Erreur, la tuile ne peut pas être poser ici");
 								System.out.println();
