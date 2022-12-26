@@ -22,14 +22,13 @@ public class Test {
 	}
 	public static void main(String []args) {
 		Plateau p=new Plateau(3,3);
-		int n=10;
 		Tuile tmp;
 		int line;
 		int column;
 		String rp="";
 		String rp2="";
 		Scanner sc=new Scanner(System.in);
-		while(n!=0) {
+		while(p.sac.getSize()!=0) {
 			p.affichePlateau();
 			System.out.println(p.sac.getSize());
 			tmp=p.piocher();
@@ -62,6 +61,8 @@ public class Test {
 								p.poserTuile(line, column, tmp);
 								action=true;
 								rp="";
+							}else {
+								System.out.println("Les bords ne correspondent pas à celles qui y sont deja");
 							}
 						}else {
 							System.out.println("la position n'existe pas");
@@ -84,7 +85,6 @@ public class Test {
 				
 		    }
 			action=false;
-			n--;
 		}
 		//test pour lesmethode SameBord*();
 		/*Integer [][]tab1=new Integer[5][5];

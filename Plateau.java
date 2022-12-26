@@ -82,7 +82,9 @@ public class Plateau {
 			System.out.println("Case déjà occupé");
 		}else {
 			cases[i][j].PoserTuile(t);
+			resizePlateau(i, j);
 		}
+		
 	}
 	// la methode estPosable verifie si la tuile a une correspondance bord à bord avec celles qui y sont déjà.
 	 public boolean estPosable(int i,int j,Tuile t) {
@@ -156,9 +158,42 @@ public class Plateau {
     }
     
     public void abandonTuile(Tuile t) {
-    	
     	tab.add(t);
-    	sac.tab.remove(t);
+    	sac.sac.remove(t);
+    }
+    //i est le numero de ligne et j est numero de colonne
+    public void resizePlateau(int i,int j) {
+    	Case[][]plateau=null;
+    	if(i==0 || i==this.height-1) {
+    		this.height+=1;
+    		plateau=new Case[height][width];
+    		for(int x=0;x<this.height;x++) {
+    			for(int y=0;y<this.width;y++) {
+    				plateau[x][y]=new Case();
+    			}
+    		}
+    		for(int x=0;x<this.height-1;x++) {
+    			for(int y=0;y<this.width;y++) {
+    				plateau[x+1][y]=this.cases[x][y];
+    			}
+    		}
+    	}
+    	if(j==0 || j==this.width-1) {
+    		this.width+=1;
+    		plateau=new Case[height][width];
+    		for(int x=0;x<this.height;x++) {
+    			for(int y=0;y<this.width;y++) {
+    				plateau[x][y]=new Case();
+    			}
+    		}
+    		for(int x=0;x<this.height;x++) {
+    			for(int y=0;y<this.width-1;y++) {
+    				plateau[x][y+1]=this.cases[x][y];
+    			}
+    		}
+    	}
+    	
+		this.cases=plateau;
     }
     
     
