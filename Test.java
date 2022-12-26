@@ -24,23 +24,26 @@ public class Test {
 	
 	public static void main(String []args) {
 		Plateau p=new Plateau(3,3);
-		int n=10;
+		int n=10;	
 		Tuile tmp;
 		int line;
 		int column;
 		String rp="";
 		String rp2="";
 		Scanner sc=new Scanner(System.in);
+		
+		int x=0;
 		while(n!=0) {
 			p.affichePlateau();
 			System.out.println(p.sac.getSize());
 			tmp=p.piocher();
+			System.out.println("Votre score est de : "+x);
 		    System.out.println("Votre Tuile:");
 		    System.out.println(tmp);
 		    boolean action=false;
 		    while(!action) {
 		    	System.out.println("Entrez le numéro d'action que vous souhaitez faire: ");
-				System.out.println("(1)Poser (2)Jeter (3) TournerTuileGauche (4) TournerTuileDroite ");
+				System.out.println("(1)Poser (2)Jeter (3) TournerTuileGauche (4) TournerTuileDroite (5) Abandonner");
 				rp=sc.next();
 		    	if(rp.equals(""+3)) {
 					tmp.tournerGauche();
@@ -64,6 +67,8 @@ public class Test {
 								p.poserTuile(line, column, tmp);
 								action=true;
 								rp="";
+								x=x+p.score(tmp,line,column);
+								
 							}else {
 								System.out.println("Erreur, la tuile ne peut pas être poser ici");
 								System.out.println();
@@ -84,6 +89,14 @@ public class Test {
 				if(rp.equals("2")) {
 					rp="";
 					action=true;
+					p.abandonTuile(tmp);
+				}
+				
+				if(rp.equals("5")) {
+					System.out.println();
+					System.out.println("FIN DU JEU, VOUS AVEZ PERDU !");
+					p.abandonJeu();
+					
 				}
 				
 				
