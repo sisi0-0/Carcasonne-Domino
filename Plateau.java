@@ -172,11 +172,20 @@ public class Plateau {
     				plateau[x][y]=new Case();
     			}
     		}
-    		for(int x=0;x<this.height-1;x++) {
-    			for(int y=0;y<this.width;y++) {
-    				plateau[x+1][y]=this.cases[x][y];
-    			}
+    		if(i==0) {
+    			for(int x=0;x<this.height-1;x++) {
+        			for(int y=0;y<this.width;y++) {
+        				plateau[x+1][y]=this.cases[x][y];
+        			}
+        		}
+    		}else {
+    			for(int x=0;x<this.height-1;x++) {
+        			for(int y=0;y<this.width;y++) {
+        				plateau[x][y]=this.cases[x][y];
+        			}
+        		}
     		}
+    		
     	}
     	if(j==0 || j==this.width-1) {
     		this.width+=1;
@@ -186,11 +195,20 @@ public class Plateau {
     				plateau[x][y]=new Case();
     			}
     		}
-    		for(int x=0;x<this.height;x++) {
-    			for(int y=0;y<this.width-1;y++) {
-    				plateau[x][y+1]=this.cases[x][y];
-    			}
+    		if(j==0) {
+    			for(int x=0;x<this.height;x++) {
+        			for(int y=0;y<this.width-1;y++) {
+        				plateau[x][y+1]=this.cases[x][y];
+        			}
+        		}
+    		}else {
+    			for(int x=0;x<this.height;x++) {
+        			for(int y=0;y<this.width-1;y++) {
+        				plateau[x][y]=this.cases[x][y];
+        			}
+        		}
     		}
+    		
     	}
     	
 		this.cases=plateau;
@@ -198,6 +216,12 @@ public class Plateau {
     
       
     public int score(Tuile t,int i,int j) {
+    	if(i==0) {
+    		i=1;
+    	}
+    	if(j==0) {
+    		j=1;
+    	}
     	int x=0;
 		if(existLeftTuile(i,j)) {
 			x=x+(int) t.tab[1][0]+(int) t.tab[2][0]+(int) t.tab[3][0];
