@@ -20,6 +20,8 @@ public class Test {
 		}
 		return false;	
 	}
+	
+	
 	public static void main(String []args) {
 		Plateau p=new Plateau(3,3);
 		Tuile tmp;
@@ -29,15 +31,17 @@ public class Test {
 		String rp2="";
 		Scanner sc=new Scanner(System.in);
 		while(p.sac.getSize()!=0) {
+		int x=0;
 			p.affichePlateau();
 			System.out.println(p.sac.getSize());
 			tmp=p.piocher();
+			System.out.println("Votre score est de : "+x);
 		    System.out.println("Votre Tuile:");
 		    System.out.println(tmp);
 		    boolean action=false;
 		    while(!action) {
-		    	System.out.println("Entrer le numero d'action que vous souhaitez faire: ");
-				System.out.println("(1)Poser (2)Jeter (3)TournerTuileGauche (4)TournerTuileDroite ");
+		    	System.out.println("Entrez le numéro d'action que vous souhaitez faire: ");
+				System.out.println("(1)Poser (2)Jeter (3) TournerTuileGauche (4) TournerTuileDroite (5) Abandonner");
 				rp=sc.next();
 		    	if(rp.equals(""+3)) {
 					tmp.tournerGauche();
@@ -50,8 +54,8 @@ public class Test {
 					rp="";
 				}
 				while(rp.equals("1")) {
-					System.out.println("Entrer la position que vous souhaite poser votre tuile(ex:A1 pou designer premier ligne et premier colonne):");
-					System.out.println("Ou entrer Q pour retourner au précendent");
+					System.out.println("Entrez la position que vous souhaite poser votre tuile (ex: A1 pour désigner premier ligne et premier colonne):");
+					System.out.println("Ou entrez Q pour retourner au précédent");
 					rp2=sc.next();
 					if(estbonneformat(rp2)) {
 						line=Character.toUpperCase(rp2.charAt(0))-65;
@@ -61,8 +65,11 @@ public class Test {
 								p.poserTuile(line, column, tmp);
 								action=true;
 								rp="";
+								x=x+p.score(tmp,line,column);
+								
 							}else {
-								System.out.println("Les bords ne correspondent pas à celles qui y sont deja");
+								System.out.println("Erreur, la tuile ne peut pas être poser ici");
+								System.out.println();
 							}
 						}else {
 							System.out.println("la position n'existe pas");
@@ -71,7 +78,7 @@ public class Test {
 						if(rp2.equals("q") || rp2.equals("Q")) {
 							rp="";
 						}else {
-							System.out.println("pas la bonne format");
+							System.out.println("pas le bon format");
 						}
 						
 					}
@@ -80,6 +87,14 @@ public class Test {
 				if(rp.equals("2")) {
 					rp="";
 					action=true;
+					p.abandonTuile(tmp);
+				}
+				
+				if(rp.equals("5")) {
+					System.out.println();
+					System.out.println("FIN DU JEU, VOUS AVEZ PERDU !");
+					p.abandonJeu();
+					
 				}
 				
 				
