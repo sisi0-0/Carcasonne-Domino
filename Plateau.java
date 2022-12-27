@@ -1,5 +1,7 @@
 import java.util.ArrayList;
 
+import Carcasonne.Paysage.Paysage;
+
 public class Plateau {
 	private int height;
 	private int width;
@@ -9,9 +11,15 @@ public class Plateau {
 	private int nbrejoueur;
 	private ArrayList<Tuile> tab =new ArrayList<>();
 	   
-	public Plateau(int h,int l,int nbrej,int nbrTuile) {
+	public Plateau(int h,int l,int nbrej,int nbrTuile,char j) {
+		
 		this.nbrejoueur=nbrej;
-		sac=new Sac(nbrTuile);
+		//d => domino et c => carcasonne
+		if(j=='d') {
+			sac=new Sac(nbrTuile);
+		}else {
+			sac=new Sac();
+		}
 		this.height=h;
 		this.width=l;
 		this.cases=new Case[height][width];
@@ -206,7 +214,6 @@ public class Plateau {
     
     public void abandonTuile(Tuile t) {
     	tab.add(t);
-    	sac.sac.remove(t);
     }
     //i est le numero de ligne et j est numero de colonne
     public void resizePlateau(int i,int j) {
@@ -263,6 +270,10 @@ public class Plateau {
     
       
     public int score(Tuile t,int i,int j) {
+    	var tab=t.getTab();
+    	if(tab[1][0] instanceof Paysage) {
+    		return 0;
+    	}
         if(i==0) {
     		i=1;
     	}
@@ -271,18 +282,19 @@ public class Plateau {
     	}
     	int x=0;
 		if(existLeftTuile(i,j)) {
-			x=x+(int) t.tab[1][0]+(int) t.tab[2][0]+(int) t.tab[3][0];
+			
+			x=x+(int) tab[1][0]+(int) tab[2][0]+(int) tab[3][0];
 		}
 
 		if(existDownTuile(i,j)) {
-			x=x+(int) t.tab[4][1]+(int) t.tab[4][2]+(int) t.tab[4][3];
+			x=x+(int) tab[4][1]+(int) tab[4][2]+(int) tab[4][3];
 		}
 
 		if(existTopTuile(i,j)) {
-			x=x+(int) t.tab[0][1]+(int) t.tab[0][2]+(int) t.tab[0][3];
+			x=x+(int) tab[0][1]+(int) tab[0][2]+(int) tab[0][3];
 		}
 		if(existRightTuile(i,j)) {
-			x=x+(int) t.tab[1][4]+(int) t.tab[2][4]+(int) t.tab[3][4];
+			x=x+(int) tab[1][4]+(int) tab[2][4]+(int) tab[3][4];
 		}
 		return x;
 	}

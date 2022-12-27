@@ -41,7 +41,7 @@ public class Test {
 		Plateau p=new Plateau(3,3,nbrejoueur,nbreTuile);
 		Joueur joueurCourant=null;
 		for(int i=0;i<nbrejoueur;i++) {
-			System.out.print("Entrer le nom de PlayerA:");
+			System.out.print("Entrer le nom de Player"+i+": ");
 			name=sc.next();
 			p.setJoueur(new Joueur(name,i));
 		}

@@ -4,10 +4,15 @@ import java.util.Random;
 
 
 public class Sac {
-	ArrayList<Tuile>sac=new ArrayList<>();
+	private ArrayList<Tuile>sac=new ArrayList<>();
 	public Sac() {
 		CarcasonneTuiles();
 		melangeCarte();
+	}
+	public Sac (Sac sac) {
+		for(int i=0;i<sac.getSize();i++) {
+			this.sac.add(sac.sac.get(i));
+		}
 	}
 	public Sac(int x) {
 		DominoTuile(x);

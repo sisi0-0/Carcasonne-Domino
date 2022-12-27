@@ -1,8 +1,9 @@
 package Carcasonne.Pion;
 
 public class Voleur extends Partisan {
-	public Voleur() {
-		super.placed=true;
+	public Voleur(Partisan p) {
+		super(p.getCouleur());
+		this.setPlaced(true);
 	}
 	public String toString() {
 		return "Voleur";

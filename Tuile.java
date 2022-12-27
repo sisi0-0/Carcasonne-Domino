@@ -2,7 +2,7 @@
 import Carcasonne.Paysage.*;
 
 public class Tuile<T> {
-	T[][] tab = (T[][])new Object[5][5];
+	private T[][] tab = (T[][])new Object[5][5];
 	public Tuile(T[][] t) {
 		for(int i=0;i<5;i++) {
 			for(int j=0;j<5;j++) {
@@ -176,7 +176,33 @@ public class Tuile<T> {
 		}
 	}
 	public T[][] getTab(){
-		return this.tab;
+		T[][]cp=(T[][])new Object[5][5];
+		for(int i=0;i<tab.length;i++) {
+			for(int j=0;j<tab[i].length;j++) {
+				if(tab[i][j]!=null) {
+					if(tab[i][j].getClass()==Integer.class) {
+						cp[i][j]=tab[i][j];
+					}else {
+						if(tab[i][j].getClass()==Abbaye.class) {
+							cp[i][j]=(T)new Abbaye((Abbaye)tab[i][j]);
+						}
+	                    if(tab[i][j].getClass()==Carrefour.class) {
+	                    	cp[i][j]=(T) new Carrefour((Carrefour)tab[i][j]);
+						}
+	                    if(tab[i][j].getClass()==Pre.class) {
+	                    	cp[i][j]=(T)new Pre((Pre)tab[i][j]);
+						}
+	                    if(tab[i][j].getClass()==Route.class) {
+	                    	cp[i][j]=(T)new Route((Route)tab[i][j]);
+						}
+	                    if(tab[i][j].getClass()==Ville.class) {
+	                    	cp[i][j]=(T)new Ville((Ville)tab[i][j]);
+						}
+					}
+				}
+			}
+		}
+		return cp;
 	}
 	@SuppressWarnings("unchecked")
 	//tuile courant se compare avec la tuile gauche
@@ -229,13 +255,13 @@ public class Tuile<T> {
 	//tuile courant se compare avec la tuile  en dessous
 	public boolean sameBordWithTitleDown(Tuile tuile) {
 		T[][]tmp=(T[][]) tuile.getTab();
-		if(!(tmp[0][1]==tab[4][1])) {
+		if(!(tmp[0][1].equals(tab[4][1]))) {
 			return false;
 		}
-		if(!(tmp[0][2]==tab[4][2])) {
+		if(!(tmp[0][2].equals(tab[4][2]))) {
 			return false;
 		}
-		if(!(tmp[0][3]==tab[4][3])) {
+		if(!(tmp[0][3].equals(tab[4][3]))) {
 			return false;
 		}
 		return true;

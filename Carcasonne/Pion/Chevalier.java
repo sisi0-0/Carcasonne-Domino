@@ -1,10 +1,9 @@
 package Carcasonne.Pion;
 
-
-
 public class Chevalier extends Partisan {
-	public Chevalier() {
-		super.placed=true;
+	public Chevalier(Partisan p) {
+		super(p.getCouleur());
+		this.setPlaced(true);
 	}
 	public String toString() {
 		return "Chevalier";
