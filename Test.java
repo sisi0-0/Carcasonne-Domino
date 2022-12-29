@@ -24,27 +24,47 @@ public class Test {
 	
 	public static void main(String []args) {
 		Tuile tmp;
-		int line;
-		int column;
+		int line=0;
+		int column=0;
 		String name="";
 		String rp="";
 		String rp2="";
-		int x=0;
+		Robot r;
+		
+	
+		boolean rpR=false;
+		
+	
+		
 		int indicejoueur=0;
 		int nbrejoueur=0;
-		int nbreTuile=0;
+		int nbreTuile=1;
 		Scanner sc=new Scanner(System.in);
-		System.out.println("Le nombre de joueur(entrer un nombre entre 1 et 4)?");
+		System.out.println("Le nombre de joueur(entrer un nombre entre 1 (avec IA) et 4)?");
 		nbrejoueur=sc.nextInt();
 		System.out.println("Le nombre de Tuile?");
 		nbreTuile=sc.nextInt();
+		
+		
 		Plateau p=new Plateau(3,3,nbrejoueur,nbreTuile);
 		Joueur joueurCourant=null;
-		for(int i=0;i<nbrejoueur;i++) {
-			System.out.print("Entrer le nom de Player"+i+": ");
+		
+		
+		if(nbrejoueur==1) {
+			nbrejoueur=2;
+			p.setJoueur(new Robot(0));
+			System.out.println("Entrer le nom de Player "+1+" :");
 			name=sc.next();
-			p.setJoueur(new Joueur(name,i));
+			p.setJoueur(new Humain(name,1));
 		}
+			else {
+			for(int i=1;i<nbrejoueur+1;i++) {
+				System.out.println("Entrer le nom de Player "+i+" :");
+				name=sc.next();
+				p.setJoueur(new Humain(name,i));
+			}
+			}
+	
 		
 		while(p.getSac().getSize()!=0) {
 			p.affichePlateau();
@@ -55,24 +75,78 @@ public class Test {
 		    System.out.println("Votre Tuile:");*/
 		    System.out.println(tmp);
 		    boolean action=false;
+		    
+		    
+		    if(joueurCourant instanceof Robot) {
+	    		rpR=((Robot) joueurCourant).estPosableR(p, tmp);
+		    	if(rpR==true) {
+		    		((Robot) joueurCourant).PoserTuileR(p, tmp);
+		    		rpR=false;
+		    		joueurCourant.incrementeScore(p.score(tmp,line,column)); 
+		    		
+		    	}else {
+		    		rpR=false;
+		    		
+		    		((Robot) joueurCourant).Jeter(p,tmp);
+		    		
+		    		
+		    	}
+		    	indicejoueur=(indicejoueur+1)%nbrejoueur;
+		    
+		    	
+					
+		    	
+	    	
+		    }
+	
+		    	
+		    
 		    while(!action) {
+		    	  if(joueurCourant instanceof Robot) {
+			    		rpR=((Robot) joueurCourant).estPosableR(p, tmp);
+				    	if(rpR==true) {
+				    		
+				    		((Robot) joueurCourant).PoserTuileR(p,tmp);
+				    		rpR=false;
+				    		action=true;
+				    		joueurCourant.incrementeScore(p.score(tmp,line,column)); 
+				    		
+				    	}else {
+				    		rpR=false;
+				    		action=true;
+				    		((Robot) joueurCourant).Jeter(p,tmp);
+				    		
+				    		
+				    	}
+				    	indicejoueur=(indicejoueur+1)%nbrejoueur;
+				    
+				    	
+							
+		    	  }
+			    	
+				    
+		    	  if(joueurCourant instanceof Humain) {
 		    	System.out.println("Entrez le numéro d'action que vous souhaitez faire: ");
 				System.out.println("(1)Poser (2)Jeter (3) TournerTuileGauche (4) TournerTuileDroite (5) Abandonner");
 				rp=sc.next();
+		
 		    	if(rp.equals(""+3)) {
 					tmp.tournerGauche();
 					System.out.println(tmp);
 					rp="";
+				
 				}
 				if(rp.equals(""+4)) {
 					tmp.tournerDroite();
 					System.out.println(tmp);
 					rp="";
+				
 				}
 				while(rp.equals("1")) {
 					System.out.println("Entrez la position que vous souhaite poser votre tuile (ex: A1 pour désigner premier ligne et premier colonne):");
 					System.out.println("Ou entrez Q pour retourner au précédent");
 					rp2=sc.next();
+					
 					if(estbonneformat(rp2)) {
 						line=Character.toUpperCase(rp2.charAt(0))-65;
 						column=Integer.valueOf(rp2.substring(1))-1;
@@ -81,6 +155,7 @@ public class Test {
 								p.poserTuile(line, column, tmp);
 								action=true;
 								rp="";
+							
 								joueurCourant.incrementeScore(p.score(tmp,line,column));    	
 							}else {
 								System.out.println("Erreur, la tuile ne peut pas être poser ici");
@@ -92,6 +167,7 @@ public class Test {
 					}else {
 						if(rp2.equals("q") || rp2.equals("Q")) {
 							rp="";
+							
 						}else {
 							System.out.println("pas le bon format");
 						}
@@ -101,6 +177,7 @@ public class Test {
 				}
 				if(rp.equals("2")) {
 					rp="";
+					
 					action=true;
 					p.abandonTuile(tmp);
 				}
@@ -111,9 +188,15 @@ public class Test {
 					p.abandonJeu();
 					
 				}
-				
-				
+		    	
+		    	  }
+		    
 		    }
+		    	  
+		    
+				
+				
+		    
 		    indicejoueur=(indicejoueur+1)%nbrejoueur;
 			action=false;
 		}
@@ -123,11 +206,17 @@ public class Test {
 		if(g==null) {
 			System.out.println("FIN DU JEU, Egalite!");
 		}else {
+			if(g.getNom()==null) {
+				System.out.println("FIN DU JEU, Gagnante: Robot ");
+			}
 			System.out.println("FIN DU JEU, Gagnante: "+g.getNom());
 		}
 		
 		
 		sc.close();
+
+		
+		
 		
 		//test pour lesmethode SameBord*();
 		/*Integer [][]tab1=new Integer[5][5];
