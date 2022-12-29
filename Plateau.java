@@ -354,6 +354,8 @@ public class Plateau {
     	
     }
    
-    
+    public Case[][] getCases() {
+		return cases;
+	}
 	
 }
