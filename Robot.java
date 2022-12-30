@@ -13,8 +13,8 @@ public class Robot extends Joueur{
 	
 	
 	public boolean estPosableR(Plateau p,Tuile t) {
-			for(int i=0;i<p.height;i++) {
-				for(int j=0;j<p.width;j++) {
+			for(int i=0;i<p.getHeight();i++) {
+				for(int j=0;j<p.getWidth();j++) {
 					if(!p.getCases()[i][j].occupee) {
 						if(p.estPosable(i, j, t)) {
 							this.i=i;

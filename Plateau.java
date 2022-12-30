@@ -11,11 +11,11 @@ public class Plateau {
 	private int nbrejoueur;
 	private ArrayList<Tuile> tab =new ArrayList<>();
 	   
-	public Plateau(int h,int l,int nbrej,int nbrTuile,char j) {
+	public Plateau(int h,int l,int nbrej,int nbrTuile,char jeu) {
 		
 		this.nbrejoueur=nbrej;
 		//d => domino et c => carcasonne
-		if(j=='d') {
+		if(jeu=='d') {
 			sac=new Sac(nbrTuile);
 		}else {
 			sac=new Sac();

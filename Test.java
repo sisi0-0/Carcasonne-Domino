@@ -46,7 +46,7 @@ public class Test {
 		nbreTuile=sc.nextInt();
 		
 		
-		Plateau p=new Plateau(3,3,nbrejoueur,nbreTuile);
+		Plateau p=new Plateau(3,3,nbrejoueur,nbreTuile,'d');
 		Joueur joueurCourant=null;
 		
 		

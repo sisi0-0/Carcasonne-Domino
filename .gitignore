@@ -10,3 +10,6 @@ poo.iml
 .classpath
 .idea/
 .project
+/DominoVersionText.class
+/Humain.class
+/Robot.class
