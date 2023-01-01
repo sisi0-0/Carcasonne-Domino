@@ -1,24 +1,31 @@
 package Carcasonne.Paysage;
 
-import Carcasonne.Pion.Moine;
-import Carcasonne.Pion.Partisan;
+import Carcasonne.Pion.*;
 
 public class Carrefour extends Paysage {
 	public Carrefour() {
-		this.partisan=null;
+		this.pion=null;
 	}
 	public Carrefour(Carrefour a) {
-		this.partisan=a.partisan;
+		this.pion=a.pion;
 	}
 
 	@Override
 	public String toString() {
 		return "Carrefour";
 	}
-	public Partisan setPartisan(Partisan p) {
-		return null;
+	@Override
+	public void setPion() {
+		// TODO Auto-generated method stub
+		
 	}
-
+	public boolean equals(Object t) {
+		if(this==t) {
+			return true;
+		}else {
+			return this.toString().equals(t.toString());
+		}
+	}
 	
 
 }

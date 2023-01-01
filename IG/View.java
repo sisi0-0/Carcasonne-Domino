@@ -1,37 +1,20 @@
 package IG;
-import java.awt.BorderLayout;
-import java.awt.Color;
-import java.awt.Dimension;
-import java.awt.EventQueue;
-import java.awt.FlowLayout;
-import java.awt.GridLayout;
-import java.awt.Menu;
-import java.awt.Point;
-import java.awt.Toolkit;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
+
+import java.awt.*;
+import java.awt.event.*;
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.HashMap;
 
-import javax.swing.ImageIcon;
-import javax.swing.JButton;
-import javax.swing.JFrame;
-import javax.swing.JLabel;
-import javax.swing.JMenu;
-import javax.swing.JMenuBar;
-import javax.swing.JMenuItem;
-import javax.swing.JPanel;
-import javax.swing.JScrollPane;
-import javax.swing.JSplitPane;
-import javax.swing.SwingConstants;
+import javax.swing.*;
 
 public class View {
 	private static final int window_HEIGHT=(int)Toolkit.getDefaultToolkit().getScreenSize().getHeight()-50;
 	private static final int  window_WIDTH=(int)Toolkit.getDefaultToolkit().getScreenSize().getWidth();
 	private static final int gameboard_SIZE=72*200;
+	private static final Dimension TileSize=new Dimension(200,200);
 	
-	private JPanel Gamepane;
 	private JMenuBar menuBar;
 	private JMenu Option;
 	private JPanel gameboard;
@@ -39,14 +22,21 @@ public class View {
 	private JFrame window;
 	private JPanel TileDispPane;
 	private Tuile CurrentTile;
-	private ArrayList<JButton>placementspossible=new ArrayList<>(); 
-	private Point ViewPos=new Point(gameboard_SIZE/2,gameboard_SIZE/2);
+	private HashMap<JButton,Point>placementspossible=new HashMap<>(); 
+	private ArrayList<JLabel>tileplaced;
+	private  java.awt.Point ViewPos=new java.awt.Point(33*200,34*200);
 	private JPanel actionpanel;
 	private JButton rotationLeft;
 	private JButton rotationRight;
 	private JButton JeterTuile;
+	private Model model;
+	private JScrollPane scrollgame;
+	JScrollPane scrollinfo;
+	Point courant=new Point(0,0);
 	public View() throws IOException {
+		this.model=new Model();
 		window=new JFrame("Carcasonne");
+		window.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		window.setTitle("Carcasonne");
 		window.setVisible(true);
 		window.setSize(window_WIDTH,window_HEIGHT);
@@ -71,23 +61,24 @@ public class View {
 		Player.add(playernumber);
 		
 		
-
+		//game board
 		gameboard=new JPanel();
+		gameboard.setLayout(null);
 		gameboard.setBackground(Color.BLACK);
 		gameboard.setPreferredSize(new Dimension(gameboard_SIZE,gameboard_SIZE));
-		
-		JScrollPane scrollgame=new JScrollPane(gameboard); 
+		scrollgame=new JScrollPane(gameboard); 
 		//setViewPort au centre;
 		scrollgame.getViewport().setViewPosition(this.ViewPos);
-		scrollgame.setSize(new Dimension(this.window_WIDTH-300,this.window_HEIGHT));
+		scrollgame.setSize(new Dimension(this.window_WIDTH-100,this.window_HEIGHT));
 		scrollgame.setLocation(200, 0);
 		scrollgame.getHorizontalScrollBar().setUnitIncrement(200);
         scrollgame.getVerticalScrollBar().setUnitIncrement(200);
 		
-		
+
+        
 		info=new JPanel();
 		info.setPreferredSize(new Dimension(300,this.window_HEIGHT));
-		JScrollPane scrollinfo=new JScrollPane(info); 
+		scrollinfo=new JScrollPane(info); 
 		 
 		
 		
@@ -98,15 +89,52 @@ public class View {
 		window.add(BorderLayout.WEST,scrollinfo);
 		window.add(scrollgame);
 		initInfoPane();
+		initGameboard(model.getPlateau());
+
 		
+	}
+	public void initGameboard(Case[][]plateau) {
 		
+		tileplaced=new ArrayList<JLabel>();
+		for(int i=0;i<72;i++) {
+			for(int j=0;j<72;j++) {
+			if(plateau[i][j].estOccupee()) {
+				JLabel tuile=plateau[i][j].getTuile();
+				this.tileplaced.add(tuile);
+				tuile.setLocation((j)*200,(i)*200);
+				tuile.setSize(this.TileSize);
+				this.gameboard.add(tuile);
+			}
+		  }
+	   }
+		ArrayList<Point>positions=model.getLocationpossible();
+		System.out.println(positions);
+		for(Point tmp:positions) {
+			JButton libre=new JButton();
+			libre.addActionListener(event ->{
+				if(model.estPoserTuile(tmp.getX(), tmp.getY())) {
+					this.gameboard.removeAll();
+					initGameboard(model.getPlateau());
+					RefreshCurrentTile();
+				}
+			});
+			libre.setLocation(tmp.getX()*200, tmp.getY()*200);
+			libre.setSize(TileSize);
+			this.gameboard.add(libre);
+		}
+		this.gameboard.repaint();
+		this.scrollgame.repaint();
 		
+	}
+	public void RefreshCurrentTile() {
+		this.TileDispPane.remove(this.CurrentTile);
+		this.CurrentTile=model.getCurrentTuile();
+		this.TileDispPane.add(CurrentTile);
 	}
 	public void initInfoPane() throws IOException {
 		//Pane pour afficher la tuile piocher
 		TileDispPane=new JPanel();
-		Sac sac=new Sac();
-		CurrentTile=sac.getTuile();
+		CurrentTile=model.getCurrentTuile();
 		CurrentTile.setText("Votre Tuile");
 		CurrentTile.setVerticalTextPosition(JLabel.TOP);
 		CurrentTile.setHorizontalTextPosition(JLabel.CENTER);
@@ -141,6 +169,7 @@ public class View {
 		
 		JeterTuile=new JButton();
 		JeterTuile.setIcon(new ImageIcon("./icons/skip.png"));
+		JeterTuile.addActionListener(event-> this.SkipTuile());
 		
 		actionpanel.add(rotationLeft);
 		actionpanel.add(rotationRight);
@@ -149,10 +178,24 @@ public class View {
 	
 		
 		info.add(TileDispPane);
-		info.add(actionpanel);
+		info.add(actionpanel);	
+	}
+	public void SkipTuile() {
+		
+		EventQueue.invokeLater(new Runnable() {
+			public void run() {
+				model.SkipTuile();
+				TileDispPane.remove(CurrentTile);
+				CurrentTile=model.getCurrentTuile();
+				TileDispPane.add(CurrentTile);
+				TileDispPane.repaint();
+				
+				
+			}
+		});	
 		
 		
-		
+
 	}
 	public void rotationLeft() {
 		this.CurrentTile.rotationLeft();
@@ -167,9 +210,8 @@ public class View {
 		EventQueue.invokeLater(new Runnable() {
 			public void run() {
 				View view=null;
+				Model model=null;
 				try {
-					File file=new File(".");
-					System.out.println(file.getAbsolutePath());
 					 view=new View();
 				} catch (IOException e) {
 					// TODO Auto-generated catch block
@@ -180,5 +222,6 @@ public class View {
 		});	
 		
 	}
+
 	
 }

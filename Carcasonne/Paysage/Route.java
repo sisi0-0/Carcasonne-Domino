@@ -4,10 +4,10 @@ import Carcasonne.Pion.*;
 
 public class Route extends Paysage{
 	public Route() {
-		this.partisan=null;
+		this.pion=null;
 	}
 	public Route(Route a) {
-		this.partisan=a.partisan;
+		this.pion=a.pion;
 	}
 
 	@Override
@@ -15,13 +15,25 @@ public class Route extends Paysage{
 		return "Route";
 	}
 	@Override
-	public Partisan getPartisan() {
-		return partisan;
+	public Pion getPion() {
+		return pion;
 	}
-	public Partisan setPartisan(Partisan p) {
+	public Pion setPartisan(Pion p) {
 		Voleur m=new Voleur(p);
-		this.partisan=m;
+		this.pion=m;
 		return m;
+	}
+	@Override
+	public void setPion() {
+		// TODO Auto-generated method stub
+		
+	}
+	public boolean equals(Object t) {
+		if(this==t) {
+			return true;
+		}else {
+			return this.toString().equals(t.toString());
+		}
 	}
 
 }

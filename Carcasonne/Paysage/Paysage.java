@@ -2,7 +2,7 @@ package Carcasonne.Paysage;
 import Carcasonne.Pion.*;
 
 public abstract class Paysage {
-	protected Partisan partisan;
+	protected Pion pion;
 	public abstract String toString();
 	@Override
 	public boolean equals(Object t) {
@@ -12,7 +12,8 @@ public abstract class Paysage {
 			return this.toString().equals(t.toString());
 		}
 	}
-	public  Partisan getPartisan() {
-		return this.partisan;
+	public  Pion getPion() {
+		return this.pion;
 	}
+	public abstract void setPion();
 }

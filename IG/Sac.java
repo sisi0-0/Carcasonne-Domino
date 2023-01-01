@@ -1,4 +1,5 @@
 package IG;
+
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Random;
@@ -10,7 +11,6 @@ public class Sac {
 	
 	public Sac() throws IOException {
 		CarcasonneTuiles();
-		melangeCarte();
 		
 	}
 public void CarcasonneTuiles() throws IOException {
@@ -103,7 +103,6 @@ public void CarcasonneTuiles() throws IOException {
 			Paysage[][]tab=generatetabCarc(numeroTile);
 			@SuppressWarnings("unchecked")
 			String path="./tiles/"+numeroTile+".png";
-			System.out.println(path);
 			Tuile <Paysage>t=new Tuile("./tiles/"+numeroTile+".png",""+numeroTile,tab);
 			this.tuiles.add(t);
 		}
@@ -116,7 +115,7 @@ public void CarcasonneTuiles() throws IOException {
 		case 2:t=secondTile();break;
 		case 3:t=thirdTile();break;
 		case 4:t=fourthTile();break;
-		case 5:t=fivethTile();break;
+		case 5:t=fifthTile();break;
 		case 6:t=sixthTile();break;
 		case 7:t=seventhTile();break;
 		case 8:t=eighthTile();break;
@@ -256,7 +255,7 @@ public void CarcasonneTuiles() throws IOException {
 		
 		return p;
 	}
-	private Paysage[][] fivethTile() {
+	private Paysage[][] fifthTile() {
 		Paysage [][]p=new Paysage[5][5];
 		
 		//milieu
@@ -513,25 +512,26 @@ public void CarcasonneTuiles() throws IOException {
 		//milieu
 		for (int i = 1 ; i <= 3 ; i++) {
 			for (int j = 1 ; j <= 3 ; j++) {
-				p[i][j] = new Ville();
+				p[i][j] = new Abbaye();
 			}
 		}
 		//côté haut
-		p[0][1] = new Ville();
-		p[0][2] = new Ville();
-		p[0][3] = new Ville();
+		p[0][1] = new Pre();
+		p[0][2] = new Pre();
+		p[0][3] = new Pre();
 		//coté gauche
-		p[1][0] = new Ville();
-		p[2][0] = new Ville();
-		p[3][0] = new Ville();
+		p[1][0] = new Pre();
+		p[2][0] = new Pre();
+		p[3][0] = new Pre();
 		//côté bas
 		p[4][1] = new Pre();
-		p[4][2] = new Pre();
+		p[4][2] = new Route();
 		p[4][3] = new Pre();
 		//coté droite
-		p[1][4] = new Ville();
-		p[2][4] = new Ville();
-		p[3][4] =new Pre();
+		p[1][4] = new Pre();
+		p[2][4] = new Pre();
+		p[3][4] =new Pre();	
+					
 		
 		return p;
 	}
@@ -813,32 +813,17 @@ public void CarcasonneTuiles() throws IOException {
 		
 		return p;
 	}
-	public void melangeCarte() {
-		Random rd=new Random();
-		int nbrdecaler;
-		for(int i=0;i<tuiles.size();i++) {
-			nbrdecaler=rd.nextInt(tuiles.size());
-			while(nbrdecaler!=0) {
-				decalerUnCase(i);
-				nbrdecaler--;
-			}
-		}
-		
-	}
-	public void decalerUnCase(int i) {
-		int j=(i+1)%tuiles.size();
-		Tuile tmp=tuiles.get(j);
-		Tuile tmp2=tuiles.get(i);
-		tuiles.set(i, tmp);
-		tuiles.set(j, tmp2);
-	}
+	
+	
 	public int getSize() {
 		return tuiles.size();
 	}
 	//getTuile est appeler lorsque LaTuile 
-	public Tuile getTuile() {
+	public Tuile piocher() {
 		if(this.tuiles.size()>0) {
-			return this.tuiles.remove(0);
+			Random rd=new Random();
+			int numero=rd.nextInt(tuiles.size());
+			return this.tuiles.remove(numero);
 		}
 		return null;
 		

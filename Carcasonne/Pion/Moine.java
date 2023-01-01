@@ -1,8 +1,9 @@
 package Carcasonne.Pion;
+import IG.*;
 
-public class Moine extends Partisan implements Cloneable {
-	public Moine(Partisan p) {
-		super(p.getCouleur());
+public class Moine extends Pion implements Cloneable {
+	public Moine(Pion p) {
+		super(p.getJoueur());
 		this.setPlaced(true);
 	}
 	public String toString() {

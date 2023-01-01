@@ -1,6 +1,6 @@
 package IG;
+
 import java.awt.Graphics2D;
-import java.awt.Point;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
@@ -12,8 +12,7 @@ import javax.swing.JLabel;
 import Carcasonne.Paysage.*;
 
 
-public class Tuile <T>extends JLabel {
-	private Point position;
+public class Tuile<T>extends JLabel {
 	private ImageIcon image;
 	private BufferedImage rotate;
 	//tableau de description
@@ -28,6 +27,7 @@ public class Tuile <T>extends JLabel {
 				tab[i][j]=t[i][j];
 			}
 		}
+		this.setSize(this.rotate.getWidth(),this.rotate.getHeight());
 	}
 	private BufferedImage rotationAux(BufferedImage img,char dir) {
     	double radian=0;
@@ -70,9 +70,7 @@ public class Tuile <T>extends JLabel {
     	this.tabtournerDroite();
     	this.setIcon(image);
     }
-    public void setPosition(int x,int y) {
-    	this.position=new Point(x,y);
-    }
+
 	public void tabtournerGauche() {
 		@SuppressWarnings("unchecked")
 		T[]tmp=(T[])new Object[5];
@@ -117,38 +115,18 @@ public class Tuile <T>extends JLabel {
 		}
 	}
 	public T[][] getTab(){
-		T[][]cp=(T[][])new Object[5][5];
-		for(int i=0;i<tab.length;i++) {
-			for(int j=0;j<tab[i].length;j++) {
-				if(tab[i][j]!=null) {
-					if(tab[i][j].getClass()==Integer.class) {
-						cp[i][j]=tab[i][j];
-					}else {
-						if(tab[i][j].getClass()==Abbaye.class) {
-							cp[i][j]=(T)new Abbaye((Abbaye)tab[i][j]);
-						}
-	                    if(tab[i][j].getClass()==Carrefour.class) {
-	                    	cp[i][j]=(T) new Carrefour((Carrefour)tab[i][j]);
-						}
-	                    if(tab[i][j].getClass()==Pre.class) {
-	                    	cp[i][j]=(T)new Pre((Pre)tab[i][j]);
-						}
-	                    if(tab[i][j].getClass()==Route.class) {
-	                    	cp[i][j]=(T)new Route((Route)tab[i][j]);
-						}
-	                    if(tab[i][j].getClass()==Ville.class) {
-	                    	cp[i][j]=(T)new Ville((Ville)tab[i][j]);
-						}
-					}
-				}
-			}
-		}
-		return cp;
+		
+		return this.tab;
 	}
 	@SuppressWarnings("unchecked")
 	//tuile courant se compare avec la tuile gauche
 	public boolean sameBordWithLeft(Tuile tuile) {
 		T[][]tmp=(T[][]) tuile.getTab();
+		System.out.println("tuile courant:");
+		System.out.println(this);
+		System.out.println("tuile left:");
+		System.out.println(tuile);
+
 		if(!(tmp[1][4].equals(tab[1][0]))) {
 			return false;
 		}
@@ -164,6 +142,11 @@ public class Tuile <T>extends JLabel {
 	//tuile courant se compare avec la tuile droite
 	public boolean sameBordWithTitleRight(Tuile tuile) {
 		T[][] tmp=(T[][])tuile.getTab();
+		System.out.println("tuile courant:");
+		System.out.println(this);
+		System.out.println("tuile R:");
+		System.out.println(tuile);
+
 		if(!(tmp[1][0].equals(tab[1][4]))) {
 			return false;
 		}
@@ -179,6 +162,11 @@ public class Tuile <T>extends JLabel {
 	@SuppressWarnings("unchecked")
 	//tuile courant se compare avec la tuile au dessus
 	public boolean sameBordWithTitleTop(Tuile tuile) {
+		System.out.println("tuile courant:");
+		System.out.println(this);
+		System.out.println("tuile North:");
+		System.out.println(tuile);
+
 		T[][]tmp=(T[][]) tuile.getTab();
 		if(!(tmp[4][1].equals(tab[0][1]))) {
 			return false;
@@ -196,6 +184,11 @@ public class Tuile <T>extends JLabel {
 	//tuile courant se compare avec la tuile  en dessous
 	public boolean sameBordWithTitleDown(Tuile tuile) {
 		T[][]tmp=(T[][]) tuile.getTab();
+		System.out.println("tuile courant:");
+		System.out.println(this);
+		System.out.println("tuile South:");
+		System.out.println(tuile);
+
 		if(!(tmp[0][1].equals(tab[4][1]))) {
 			return false;
 		}
@@ -207,6 +200,70 @@ public class Tuile <T>extends JLabel {
 		}
 		return true;
 		
+	}
+	public String firstline() {
+		String st="  |";
+		for(int i=1;i<=3;i++) {
+			st+=tab[0][i].toString().charAt(0);
+			st+="|";
+		}
+		st+="  ";
+		return st;
+	}
+	public String secondline() {
+		String st="|";
+		for(int i=0;i<5;i++) {
+			if(tab[1][i]==null) {
+				st+=" |";
+				continue;
+			}
+			st+=tab[1][i].toString().charAt(0);
+			st+="|";
+		}
+		return st;
+	}
+	public String thirdline() {
+		String st="|";
+		for(int i=0;i<5;i++) {
+			if(tab[2][i]==null) {
+				st+=" |";
+				continue;
+			}
+			st+=tab[2][i].toString().charAt(0);
+			st+="|";
+		}
+		return st;
+	}
+	public String fourthline() {
+		String st="|";
+		for(int i=0;i<5;i++) {
+			if(tab[3][i]==null) {
+				st+=" |";
+				continue;
+			}
+			st+=tab[3][i].toString().charAt(0);
+			st+="|";
+		}
+		return st;
+		
+	}
+	public String lastline() {
+		String st="  |";
+		for(int i=1;i<=3;i++) {
+			st+=tab[4][i].toString().charAt(0);
+			st+="|";
+		}
+		st+="  ";
+		return st;
+		
+	}
+	public String toString() {
+		String st=this.firstline()+"\n";
+		st+=this.secondline()+"\n";
+		st+=this.thirdline()+"\n";
+		st+=this.fourthline()+"\n";
+		st+=this.lastline()+"\n";
+		return st;
 	}
 	
 	
